@@ -42,6 +42,7 @@ Work is on branch `wip/stage0-foundation`. Scope agreed for this run: stage 0 ti
   - The built-in browser collected the 12 video pages, but those exist only in that browser tab's memory and will be lost.
   - The site then began returning empty 202 responses to the browser as well, probably rate limiting, so collection stopped.
   - Next: retry `browser-collector.js` in the built-in browser after a cooldown (it now waits 5 s between pages and stops after three blocks in a row). The user approved downloading the two JSON files. Then run `node scripts/capture/import-bundle.ts <pages.json> <images.json>`. If it's still blocked, ask ProSites for an export.
+  - **November 24 retry: still blocked.** Opening a page in the browser works, but scripted `fetch` from the page gets an empty 202. Collection is stopped rather than switched to automated page-by-page navigation, which would work around the site's bot protection. Recommended route: a content export from ProSites/LifeLearn, or WordPress Tools → Export if someone has admin access. Add an importer for that export format when it arrives; `parse.ts` already handles the page markup.
 
 ## Not started
 

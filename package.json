@@ -40,6 +40,8 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@lucide/svelte": "1.78.0"
+    "@lucide/svelte": "1.78.0",
+    "@sanity/client": "8.17.0",
+    "@sanity/image-url": "2.2.0"
   }
 }
