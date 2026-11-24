@@ -235,12 +235,15 @@ img {
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  grid-template-columns: 1fr;
   gap: 0.65rem;
   margin-block: 1.75rem;
 }
-.task-list li:first-child {
-  grid-column: 1 / -1;
+/* Wider screens: an even two-by-two grid, with "Request a visit" leading. */
+@media (min-width: 560px) {
+  .task-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .task-list .btn {
   width: 100%;
@@ -431,8 +434,9 @@ img {
   padding-bottom: 2.5rem;
 }
 .footer-grid a {
-  display: block;
-  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   overflow-wrap: anywhere;
 }
 .footer-grid a:hover {
