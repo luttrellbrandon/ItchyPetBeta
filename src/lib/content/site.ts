@@ -4,6 +4,8 @@ export const clinic = {
   phoneHref: 'tel:+14079863376',
   email: 'info@vetdermcenter.com',
   address: '475 Maitland Avenue, Altamonte Springs, FL 32701',
+  directionsHref:
+    'https://www.google.com/maps/search/?api=1&query=Veterinary+Dermatology+Center+475+Maitland+Avenue+Altamonte+Springs+FL',
   hours: [
     'Monday–Thursday: 8:00am–5:30pm',
     'Friday: 8:00am–4:30pm',

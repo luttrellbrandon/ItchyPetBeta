@@ -1,4 +1,11 @@
 <script lang="ts">
+  import CalendarCheck from '@lucide/svelte/icons/calendar-check';
+  import ClipboardList from '@lucide/svelte/icons/clipboard-list';
+  import FileText from '@lucide/svelte/icons/file-text';
+  import MapPin from '@lucide/svelte/icons/map-pin';
+  import Phone from '@lucide/svelte/icons/phone';
+  import Pill from '@lucide/svelte/icons/pill';
+  import ShoppingBag from '@lucide/svelte/icons/shopping-bag';
   import { clinic, services, doctors } from '$lib/content/site';
 </script>
 
@@ -21,18 +28,34 @@
 <section class="hero-section">
   <div class="shell hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Veterinary Dermatology Center · Central Florida</p>
       <h1>A little less itch.<br /><em>A lot more comfort.</em></h1>
       <p class="lead">
         Skin and ear concerns deserve a closer look. Get to know a team
         dedicated to your pet’s dermatology care.
       </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="/appointments/">Request a visit</a><a
-          class="btn btn-outline"
-          href="#new-patients">Your first visit</a
-        >
-      </div>
+      <!-- Primary tasks sit in the hero copy so a phone shows them before the photo. -->
+      <ul class="task-list" aria-label="Common tasks">
+        <li>
+          <a class="btn btn-primary" href="/appointments/"
+            ><CalendarCheck size={20} aria-hidden="true" />Request a visit</a
+          >
+        </li>
+        <li>
+          <a class="btn btn-outline" href={clinic.phoneHref}
+            ><Phone size={20} aria-hidden="true" />Call {clinic.phone}</a
+          >
+        </li>
+        <li>
+          <a class="btn btn-outline" href={clinic.directionsHref}
+            ><MapPin size={20} aria-hidden="true" />Get directions</a
+          >
+        </li>
+        <li>
+          <a class="btn btn-outline" href="/prescription-request-form/"
+            ><Pill size={20} aria-hidden="true" />Request a refill</a
+          >
+        </li>
+      </ul>
       <p class="hero-note">Altamonte Springs & Rockledge, Florida</p>
     </div>
     <div class="hero-photo">
@@ -50,49 +73,47 @@
   </div>
 </section>
 
-<div class="shell quick-links" aria-label="Patient resources">
-  <a href="/prescription-request-form/"
-    ><span class="resource-icon" aria-hidden="true">Rx</span><span
-      ><strong>Prescription refills</strong><small
-        >View the request preview</small
-      ></span
-    ></a
-  >
+<nav class="shell quick-links" aria-label="Patient resources">
   <a href="https://itchypet.covetruspharmacy.com/"
-    ><span class="resource-icon" aria-hidden="true">+</span><span
+    ><ShoppingBag class="resource-icon" size={28} aria-hidden="true" /><span
       ><strong>Online pharmacy</strong><small>Visit our pharmacy partner</small
       ></span
     ></a
   >
   <a href="https://itchypetvet.com/new-clients/patient-handouts/"
-    ><span class="resource-icon" aria-hidden="true">≡</span><span
+    ><FileText class="resource-icon" size={28} aria-hidden="true" /><span
       ><strong>Patient handouts</strong><small
         >Helpful information for home</small
       ></span
     ></a
   >
-</div>
+  <a href="https://itchypetvet.com/new-clients/what-to-expect/"
+    ><ClipboardList class="resource-icon" size={28} aria-hidden="true" /><span
+      ><strong>Your first visit</strong><small
+        >What to expect when you come in</small
+      ></span
+    ></a
+  >
+</nav>
 
 <section id="care" class="shell section-space">
   <div class="section-heading">
-    <div>
-      <p class="eyebrow">Focused on feeling better</p>
-      <h2>Specialty care, from skin to ears.</h2>
-    </div>
+    <h2>Specialty care, from skin to ears.</h2>
     <a class="text-link" href="https://itchypetvet.com/services/"
       >Explore all services on our current site</a
     >
   </div>
-  <div class="service-grid">
-    {#each services as service}<article class="card service-card">
-        <div class="card-body">
-          <span class="service-mark" aria-hidden="true">✳</span>
-          <h3>{service.title}</h3>
-          <p>{service.text}</p>
-          <a class="text-link" href={service.href}>Learn more</a>
-        </div>
-      </article>{/each}
-  </div>
+  <ul class="service-list">
+    {#each services as service}<li>
+        <h3>{service.title}</h3>
+        <p>{service.text}</p>
+        <a class="text-link" href={service.href}
+          >Learn more<span class="sr-only">
+            about {service.title.toLowerCase()}</span
+          ></a
+        >
+      </li>{/each}
+  </ul>
 </section>
 
 <section id="new-patients" class="welcome-section">
@@ -107,7 +128,6 @@
       />
     </div>
     <div>
-      <p class="eyebrow">New here? You’re welcome here.</p>
       <h2>Let’s make your first visit a little easier.</h2>
       <p>
         Find out what to expect, get familiar with our center, and learn why
@@ -128,10 +148,7 @@
 
 <section id="team" class="shell section-space">
   <div class="section-heading">
-    <div>
-      <p class="eyebrow">Meet your dermatologists</p>
-      <h2>People who care about your pet.</h2>
-    </div>
+    <h2>Meet your dermatologists.</h2>
     <a class="text-link" href="https://itchypetvet.com/about-us/team/"
       >Meet the full team on our current site</a
     >
@@ -146,9 +163,11 @@
           alt={doctor.name}
         />
         <div>
-          <p class="eyebrow">{doctor.role}</p>
           <h3>{doctor.name}</h3>
-          <a class="text-link" href={doctor.href}>Read biography</a>
+          <p class="doctor-role">{doctor.role}</p>
+          <a class="text-link" href={doctor.href}
+            >Read biography<span class="sr-only"> of {doctor.name}</span></a
+          >
         </div>
       </article>{/each}
   </div>
@@ -157,7 +176,6 @@
 <section class="promotion-section">
   <div class="shell promotion-grid">
     <div>
-      <p class="eyebrow">From our practice</p>
       <h2>New itch relief options.</h2>
       <p>
         Our current practice announcement introduces Numelvi™ and Befrena™. Ask
@@ -180,7 +198,6 @@
 </section>
 
 <section id="locations" class="shell section-space">
-  <p class="eyebrow">Find your way to us</p>
   <h2>Two locations. One caring team.</h2>
   <div class="location-grid">
     <article class="location-card">
@@ -190,11 +207,7 @@
       <ul>
         {#each clinic.hours as hours}<li>{hours}</li>{/each}
       </ul>
-      <a
-        class="text-link"
-        href="https://www.google.com/maps/search/?api=1&query=Veterinary+Dermatology+Center+475+Maitland+Avenue"
-        >Get directions</a
-      >
+      <a class="text-link" href={clinic.directionsHref}>Get directions</a>
     </article>
     <article class="location-card">
       <span class="badge badge-outline">Satellite location</span>

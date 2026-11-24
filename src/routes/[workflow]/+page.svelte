@@ -10,7 +10,6 @@
   /></svelte:head
 >
 <section class="shell section-space workflow-preview">
-  <p class="eyebrow">Patient resources</p>
   <h1>{data.title}</h1>
   <div class="alert alert-info" role="note">
     <p>

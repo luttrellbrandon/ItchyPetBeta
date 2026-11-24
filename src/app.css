@@ -41,6 +41,14 @@
   color: #031424;
   background: white;
   font-synthesis: none;
+  /* Browser surfaces carry the palette too: caret, form accents, scrollbars. */
+  caret-color: #2f7a84;
+  accent-color: #2f7a84;
+  scrollbar-color: #9fb8c1 #eefbfa;
+}
+::selection {
+  background: #cdeceb;
+  color: #031424;
 }
 * {
   box-sizing: border-box;
@@ -65,7 +73,7 @@ h3 {
 }
 h1 {
   font-size: clamp(2.5rem, 4.4vw, 4.6rem);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
   margin: 1.1rem 0 1.5rem;
 }
 h2 {
@@ -98,14 +106,6 @@ img {
 .section-space {
   padding-block: 5.5rem;
 }
-.eyebrow {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #2f7a84;
-  margin: 0;
-}
 .btn {
   font-size: 0.94rem;
   min-height: 3.1rem;
@@ -119,6 +119,10 @@ img {
   border-color: #9fb8c1;
 }
 .text-link {
+  /* Standalone links get a 44px tap target without changing their visual weight. */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: #2f7a84;
   font-weight: 600;
   text-decoration: underline;
@@ -142,14 +146,19 @@ img {
   background: #234f74;
   color: white;
   font-size: 0.85rem;
-  padding: 0.45rem 0;
+  padding: 0.1rem 0;
 }
 .contact-strip .shell {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 1rem;
 }
 .contact-strip a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
   color: white;
   font-weight: 600;
 }
@@ -174,29 +183,33 @@ img {
 }
 .menu-toggle {
   display: flex;
+  gap: 0.5rem;
 }
-.menu-toggle span {
-  font-size: 1.4rem;
-}
-nav {
+#primary-navigation {
   display: none;
   flex-direction: column;
   width: 100%;
   gap: 0.2rem;
   padding-bottom: 1rem;
 }
-nav.open {
+#primary-navigation.open {
   display: flex;
 }
-nav a {
-  padding: 0.65rem 0.4rem;
-  font-size: 0.9rem;
+#primary-navigation a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.4rem;
+  font-size: 0.95rem;
   font-weight: 600;
 }
-nav a:hover {
+#primary-navigation a:hover {
   color: #2f7a84;
 }
-nav a.btn:hover {
+#primary-navigation a.btn {
+  justify-content: center;
+}
+#primary-navigation a.btn:hover {
   color: white;
 }
 .hero-section {
@@ -218,11 +231,23 @@ nav a.btn:hover {
   max-width: 32rem;
   color: #405466;
 }
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
+.task-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.65rem;
   margin-block: 1.75rem;
+}
+.task-list li:first-child {
+  grid-column: 1 / -1;
+}
+.task-list .btn {
+  width: 100%;
+  justify-content: flex-start;
+}
+.task-list li:first-child .btn {
+  justify-content: center;
 }
 .hero-note {
   font-size: 0.85rem;
@@ -273,10 +298,7 @@ nav a.btn:hover {
 }
 .resource-icon {
   color: #2f7a84;
-  font:
-    1.9rem Georgia,
-    serif;
-  min-width: 2rem;
+  flex-shrink: 0;
 }
 .section-heading {
   display: flex;
@@ -292,25 +314,32 @@ nav a.btn:hover {
 .section-heading > .text-link {
   font-size: 0.9rem;
 }
-.service-grid {
+.service-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: grid;
-  gap: 1rem;
+  gap: 2rem;
 }
-.service-card {
-  border: 1px solid #d8eae8;
-  border-radius: 0.6rem;
-  background: white;
+.service-list li {
+  border-top: 2px solid #38a8a5;
+  padding-top: 1.1rem;
 }
-.service-card .card-body {
-  padding: 2rem;
-  gap: 0.4rem;
+.service-list h3 {
+  margin-top: 0;
 }
-.service-card p {
+.service-list p {
   color: #405466;
+  max-width: 34ch;
+  margin-bottom: 0.4rem;
 }
-.service-mark {
-  color: #2f7a84;
-  font-size: 2rem;
+.doctor-role {
+  color: #405466;
+  margin: -0.4rem 0 0.4rem;
+}
+.status-code {
+  color: #405466;
+  font-weight: 600;
 }
 .welcome-section {
   background: #eefbfa;
@@ -409,7 +438,8 @@ nav a.btn:hover {
 .footer-grid a:hover {
   text-decoration: underline;
 }
-.footer-title {
+.footer-heading {
+  color: white;
   font-weight: 700;
   font-size: 1.05rem;
 }
@@ -436,11 +466,8 @@ nav a.btn:hover {
   .doctor-card {
     grid-template-columns: 1fr 1fr;
   }
-  .service-grid {
+  .service-list {
     grid-template-columns: repeat(3, 1fr);
-  }
-  .service-card .card-body {
-    padding: 1.4rem;
   }
   .location-grid,
   .welcome-grid {
@@ -457,8 +484,8 @@ nav a.btn:hover {
   .menu-toggle {
     display: none;
   }
-  nav,
-  nav.open {
+  #primary-navigation,
+  #primary-navigation.open {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -486,10 +513,9 @@ nav a.btn:hover {
   }
   .contact-strip .shell {
     justify-content: center;
-    font-size: 0;
   }
-  .contact-strip a {
-    font-size: 0.85rem;
+  .contact-tagline {
+    display: none;
   }
   .logo {
     width: 190px;
