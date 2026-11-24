@@ -1,4 +1,5 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import Back_To_Top from './Back_To_Top.svelte';
   import Cta_Group from './Cta_Group.svelte';
   import Page_Header from './Page_Header.svelte';
@@ -20,6 +21,7 @@
 <Seo_Head
   title={page.seo?.title ?? page.title}
   description={page.seo?.description ?? page.summary}
+  image={page.heroImage}
   noIndex={page.seo?.noIndex}
 />
 <article>

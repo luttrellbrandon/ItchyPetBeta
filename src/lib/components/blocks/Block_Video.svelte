@@ -1,7 +1,10 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import type { CustomBlockComponentProps } from '@portabletext/svelte';
   import Play from '@lucide/svelte/icons/play';
   import Responsive_Image from '../Responsive_Image.svelte';
+  import { responsiveImage } from '$lib/content/image';
+  import { imageProject } from '$lib/content/project';
   import type { VideoBlock } from '$lib/content/types';
 
   // Public Properties:
@@ -11,6 +14,12 @@
   let block = $derived(portableText.value);
 
   // Reactive Variables:
+  // Works for both local images (src) and CMS images (asset), which have no src.
+  let posterSrc = $derived(
+    block.poster
+      ? responsiveImage(block.poster, imageProject(), { widths: [1280] }).src
+      : undefined
+  );
   let playing = $state(false);
   let youtubeId = $derived(
     block.url.match(
@@ -51,7 +60,7 @@
         <video
           controls
           preload="none"
-          poster={block.poster?.src}
+          poster={posterSrc}
           aria-label={block.title}
         >
           <source src={block.url} type="video/mp4" />

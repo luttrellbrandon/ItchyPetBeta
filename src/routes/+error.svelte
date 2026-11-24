@@ -1,4 +1,5 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import { page } from '$app/state';
 </script>
 

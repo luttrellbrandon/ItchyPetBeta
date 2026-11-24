@@ -1,17 +1,18 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import type { Snippet } from 'svelte';
   import Back_To_Top from './Back_To_Top.svelte';
   import Divided_List from './Divided_List.svelte';
   import Page_Header from './Page_Header.svelte';
   import Seo_Head from './Seo_Head.svelte';
-  import type { Breadcrumb } from '$lib/content/types';
+  import type { Breadcrumb, ListItem } from '$lib/content/types';
 
   // Public Properties:
   interface Props {
     title: string;
     summary?: string;
     breadcrumbs: Breadcrumb[];
-    items: { title: string; href: string; summary?: string; meta?: string }[];
+    items: ListItem[];
     /** Filter links or buttons shown above the list (aria-pressed on buttons). */
     filters?: Snippet;
     /** Pagination: the current page number and a function that builds each page's URL. */

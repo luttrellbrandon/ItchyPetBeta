@@ -231,7 +231,7 @@ Use cards only for discrete records that need a boundary, such as location cards
 
 - **Contact strip:** Logo Navy with a call link. It sits inside the `<header>` landmark and is sticky with the header.
 - **Main nav:** `#primary-navigation`, `aria-label="Main navigation"`. On phones and tablets it's a menu toggle with a Lucide Menu/X icon, `aria-expanded` and `aria-controls`; Escape closes it and focus returns to the toggle. On desktop (1024 px and up) it's an inline row with one primary "Request a visit" button. T-010 adds dropdown sections that open on click and by keyboard.
-- **Resource links** (pharmacy, handouts, first visit) are a `nav` with `aria-label="Patient resources"`: a Lucide icon, a bold title and a Small description.
+- **Resource links** (pharmacy, handouts, first visit) are a `nav` with `aria-label="Resources for pet owners"`: a Lucide icon, a bold title and a Small description.
 
 ### Icons
 

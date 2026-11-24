@@ -22,9 +22,10 @@ The CMS decision is in [ADR 0002](adr/0002-sanity-cms.md). The code is ready; co
    - **Viewer** token: used by the site build.
    - **Editor** token: used only to run migration imports from your machine. Never put it in Cloudflare.
 4. **Set Cloudflare Pages variables** (production and preview), and keep `SANITY_READ_TOKEN` encrypted:
-   - `SANITY_PROJECT_ID`
-   - `SANITY_DATASET`
+   - `SANITY_PROJECT_ID` and `PUBLIC_SANITY_PROJECT_ID` (the same value; the public one builds image URLs)
+   - `SANITY_DATASET` and `PUBLIC_SANITY_DATASET`
    - `SANITY_READ_TOKEN`
+   - `REQUIRE_SANITY=true` on **production** only, so a misconfigured build fails instead of publishing the local fallback content
 5. **Connect publishing to deploys.**
    - In Pages, open Settings → Builds → Deploy hooks and create a hook for `main`.
    - In Sanity, open API → Webhooks and add a webhook to that URL: trigger on create, update and delete; filter `!(_id in path("drafts.**"))`. Unpublishing deletes the published document, so it also rebuilds.

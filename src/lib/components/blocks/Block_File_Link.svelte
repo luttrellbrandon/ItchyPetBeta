@@ -1,4 +1,5 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import type { CustomBlockComponentProps } from '@portabletext/svelte';
   import FileText from '@lucide/svelte/icons/file-text';
   import type { FileLinkBlock } from '$lib/content/types';

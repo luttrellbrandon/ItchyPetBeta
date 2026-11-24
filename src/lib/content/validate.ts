@@ -10,11 +10,8 @@ export interface ContentDocument {
   [field: string]: unknown;
 }
 
-/** Per document type: fields that must have a value. */
-export type ContentRules = Record<
-  string,
-  { required: string[]; references?: string[] }
->;
+/** Per document type: fields that must have a value. References are checked on every field automatically. */
+export type ContentRules = Record<string, { required: string[] }>;
 
 export interface ContentReport {
   /** Problems that fail the build. */
@@ -24,6 +21,22 @@ export interface ContentReport {
 }
 
 // Functions:
+/**
+ * Every `_ref` anywhere inside a value, at any depth. Uploaded image and file
+ * assets (ids starting `image-` or `file-`) are skipped: they live in Sanity's
+ * asset store, not in the document set being validated.
+ */
+function referencesIn(value: unknown): string[] {
+  if (Array.isArray(value)) return value.flatMap(referencesIn);
+  if (!value || typeof value !== 'object') return [];
+  const record = value as Record<string, unknown>;
+  const own =
+    typeof record._ref === 'string' && !/^(image|file)-/.test(record._ref)
+      ? [record._ref]
+      : [];
+  return [...own, ...Object.values(record).flatMap(referencesIn)];
+}
+
 function isEmpty(value: unknown): boolean {
   return (
     value === undefined ||
@@ -45,20 +58,19 @@ export function validateContent(
         `${document._type} "${document._id}" needs clinic input: ${document.clinicQuestion}`
       );
 
-    const rule = rules[document._type];
-    if (!rule) continue;
-    for (const field of rule.required) {
+    for (const field of rules[document._type]?.required ?? []) {
       if (isEmpty(document[field]))
         report.errors.push(
           `${document._type} "${document._id}" is missing required field "${field}"`
         );
     }
-    for (const field of rule.references ?? []) {
-      const target = (document[field] as { _ref?: string } | undefined)?._ref;
-      if (target && !ids.has(target))
-        report.errors.push(
-          `${document._type} "${document._id}" field "${field}" points to missing document "${target}"`
-        );
+    for (const [field, value] of Object.entries(document)) {
+      for (const target of referencesIn(value)) {
+        if (!ids.has(target))
+          report.errors.push(
+            `${document._type} "${document._id}" field "${field}" points to missing document "${target}"`
+          );
+      }
     }
   }
   return report;

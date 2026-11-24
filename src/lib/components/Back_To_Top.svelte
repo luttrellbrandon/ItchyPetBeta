@@ -1,4 +1,5 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import ArrowUp from '@lucide/svelte/icons/arrow-up';
 </script>
 

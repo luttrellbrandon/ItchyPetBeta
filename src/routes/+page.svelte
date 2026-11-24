@@ -1,4 +1,5 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import CalendarCheck from '@lucide/svelte/icons/calendar-check';
   import ClipboardList from '@lucide/svelte/icons/clipboard-list';
   import FileText from '@lucide/svelte/icons/file-text';
@@ -6,7 +7,7 @@
   import Phone from '@lucide/svelte/icons/phone';
   import Pill from '@lucide/svelte/icons/pill';
   import ShoppingBag from '@lucide/svelte/icons/shopping-bag';
-  import { clinic, services, doctors } from '$lib/content/site';
+  import { clinic, directionsHref, services, doctors } from '$lib/content/site';
 </script>
 
 <svelte:head>
@@ -46,7 +47,7 @@
           >
         </li>
         <li>
-          <a class="btn btn-outline" href={clinic.directionsHref}
+          <a class="btn btn-outline" href={directionsHref}
             ><MapPin size={20} aria-hidden="true" />Get directions</a
           >
         </li>
@@ -73,7 +74,7 @@
   </div>
 </section>
 
-<nav class="shell quick-links" aria-label="Patient resources">
+<nav class="shell quick-links" aria-label="Resources for pet owners">
   <a href="https://itchypet.covetruspharmacy.com/"
     ><ShoppingBag class="resource-icon" size={28} aria-hidden="true" /><span
       ><strong>Online pharmacy</strong><small>Visit our pharmacy partner</small
@@ -207,7 +208,7 @@
       <ul>
         {#each clinic.hours as hours}<li>{hours}</li>{/each}
       </ul>
-      <a class="text-link" href={clinic.directionsHref}>Get directions</a>
+      <a class="text-link" href={directionsHref}>Get directions</a>
     </article>
     <article class="location-card">
       <span class="badge badge-outline">Satellite location</span>

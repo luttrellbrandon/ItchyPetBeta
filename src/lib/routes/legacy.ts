@@ -64,7 +64,7 @@ export const legacyRoutes: Record<string, string> = {
 
 // Functions:
 /** Adds the trailing slash every legacy key and new route uses. */
-function withTrailingSlash(path: string): string {
+export function withTrailingSlash(path: string): string {
   return path.endsWith('/') ? path : `${path}/`;
 }
 

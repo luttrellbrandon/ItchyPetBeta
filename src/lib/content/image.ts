@@ -30,8 +30,10 @@ export interface ImageProject {
 export function responsiveImage(
   image: ImageRef,
   project: ImageProject | undefined,
-  widths: number[] = [480, 800, 1200, 1600],
-  aspectRatio?: number
+  {
+    widths = [480, 800, 1200, 1600],
+    aspectRatio
+  }: { widths?: number[]; aspectRatio?: number } = {}
 ): ResponsiveImage {
   if (!image.asset || !project) {
     return {

@@ -1,4 +1,5 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import type { Snippet } from 'svelte';
   import Breadcrumb_Nav from './Breadcrumb_Nav.svelte';
   import type { Breadcrumb } from '$lib/content/types';

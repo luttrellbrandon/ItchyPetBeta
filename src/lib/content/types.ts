@@ -24,6 +24,8 @@ export interface SiteSettings {
   pharmacyUrl: string;
   socialLinks: { label: string; url: string }[];
   seo: { title: string; description: string };
+  /** Default image for link previews on social media and messaging apps. */
+  socialImage?: ImageRef;
   footerNote?: string;
   clinicQuestion?: string;
 }
@@ -90,6 +92,15 @@ export interface FileLinkBlock {
   url: string;
   /** File type and size shown next to the link, for example "PDF, 240 KB". */
   fileInfo?: string;
+}
+
+/** One entry in a divided list: list pages, related content and search results. */
+export interface ListItem {
+  title: string;
+  href: string;
+  summary?: string;
+  /** Small line under the title, such as a date or category. */
+  meta?: string;
 }
 
 export interface Breadcrumb {

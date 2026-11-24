@@ -1,4 +1,5 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import type { Breadcrumb } from '$lib/content/types';
 
   // Public Properties:

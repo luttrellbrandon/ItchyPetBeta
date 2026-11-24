@@ -54,6 +54,12 @@ function readLocalContent(): ContentDocument[] {
 }
 
 async function loadAndValidate(): Promise<ContentDocument[]> {
+  // Production sets REQUIRE_SANITY=true so a missing project id fails the build
+  // instead of silently publishing the local fallback content.
+  if (env.REQUIRE_SANITY === 'true' && !env.SANITY_PROJECT_ID)
+    throw new Error(
+      'REQUIRE_SANITY is set but SANITY_PROJECT_ID is missing; refusing to build from local content.'
+    );
   const documents = env.SANITY_PROJECT_ID
     ? await fetchFromSanity()
     : readLocalContent();

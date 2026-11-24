@@ -1,4 +1,5 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import type { CustomBlockComponentProps } from '@portabletext/svelte';
   import Responsive_Image from '../Responsive_Image.svelte';
   import type { TwoColumnBlock } from '$lib/content/types';

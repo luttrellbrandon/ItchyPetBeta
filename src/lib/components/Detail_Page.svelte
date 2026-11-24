@@ -1,11 +1,12 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import type { Snippet } from 'svelte';
   import Back_To_Top from './Back_To_Top.svelte';
   import Divided_List from './Divided_List.svelte';
   import Page_Header from './Page_Header.svelte';
   import Rich_Text from './Rich_Text.svelte';
   import Seo_Head from './Seo_Head.svelte';
-  import type { BodyContent, Breadcrumb } from '$lib/content/types';
+  import type { BodyContent, Breadcrumb, ListItem } from '$lib/content/types';
 
   // Public Properties:
   interface Props {
@@ -17,7 +18,7 @@
     meta?: Snippet;
     /** Shown after the body, e.g. a syndicated article's source credit. */
     credit?: string;
-    related?: { title: string; href: string; summary?: string }[];
+    related?: ListItem[];
   }
   let {
     title,

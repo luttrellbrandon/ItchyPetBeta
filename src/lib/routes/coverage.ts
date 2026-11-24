@@ -2,7 +2,7 @@
 // Checks that every legacy itchypetvet.com URL lands on a page of the new site,
 // either directly or through one redirect (ticket T-004).
 
-import { legacyRoutes, resolveLegacy } from './legacy.ts';
+import { legacyRoutes, resolveLegacy, withTrailingSlash } from './legacy.ts';
 
 // Public Properties:
 /** A route prefix that an open ticket will build; destinations under it are allowed for now. */
@@ -21,9 +21,6 @@ export interface CoverageReport {
 }
 
 // Functions:
-function withTrailingSlash(path: string): string {
-  return path.endsWith('/') ? path : `${path}/`;
-}
 
 /** Checks each legacy path against the set of built routes (all written with a trailing slash). */
 export function checkCoverage(
@@ -40,6 +37,10 @@ export function checkCoverage(
   }
   for (const source of legacyPaths) {
     const destination = resolveLegacy(source) ?? withTrailingSlash(source);
+    // A destination that would itself redirect makes a chain (archive families included).
+    const next = resolveLegacy(destination);
+    if (next && next !== destination)
+      report.chains.push({ source, destination });
     if (builtRoutes.has(destination)) continue;
 
     const waitingOn = pendingRoutes.find((route) =>

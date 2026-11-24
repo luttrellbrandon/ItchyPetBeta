@@ -7,11 +7,13 @@
 //   images/<hash>.<ext>      every image the pages reference
 //   records.json             parsed records for the T-031 to T-033 importers
 //   report.json              counts, failures, empty bodies and missing images
-// An existing folder is never overwritten.
+// A second run on the same day writes to archive-2, archive-3 and so on.
+// report.json lists any URL from archive-urls.json that was not collected.
 
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
+import { siteOrigin } from '../../src/lib/content/site.ts';
 import { cleanSlug } from '../../src/lib/routes/legacy.ts';
 import {
   parseArchivePage,
@@ -20,7 +22,7 @@ import {
 } from './parse.ts';
 
 // Private Properties:
-const origin = 'https://itchypetvet.com';
+const origin = siteOrigin;
 
 interface CollectedPage {
   kind: ArchiveKind;
@@ -71,11 +73,11 @@ function main(): void {
     { type: string; base64: string }
   >;
 
-  const outDir = `discovery/${localDate()}/archive`;
-  if (existsSync(outDir))
-    throw new Error(
-      `${outDir} already exists; earlier evidence is never overwritten.`
-    );
+  // Each run gets its own folder: archive, then archive-2, archive-3 on the same day.
+  // Earlier evidence is never overwritten.
+  const base = `discovery/${localDate()}/archive`;
+  let outDir = base;
+  for (let run = 2; existsSync(outDir); run++) outDir = `${base}-${run}`;
   for (const dir of ['raw/news', 'raw/faq', 'raw/video', 'images'])
     mkdirSync(join(outDir, dir), { recursive: true });
 
@@ -122,12 +124,28 @@ function main(): void {
     }
   }
 
+  // Reconcile against the URL list from discovery: anything listed but not collected is a gap.
+  const known = JSON.parse(
+    readFileSync('discovery/2026-11-23/archive-urls.json', 'utf8')
+  ) as Record<string, string[]>;
+  const collectedPaths = new Set(
+    bundle.pages.map((page) => page.path.replace(/\/$/, ''))
+  );
+  const expected = ['news', 'hospitalFaq', 'veterinaryHealthCareFaq'].flatMap(
+    (key) => known[key]
+  );
+  const notCollected = expected.filter(
+    (path) => !collectedPaths.has(path.replace(/\/$/, ''))
+  );
+
   const count = (kind: ArchiveKind) =>
     records.filter((record) => record.kind === kind).length;
   const report = {
     collectedAt: bundle.collectedAt,
     importedAt: new Date().toISOString(),
     collected: bundle.pages.length,
+    expectedFromUrlList: expected.length,
+    notCollected,
     captured: { news: count('news'), faq: count('faq'), video: count('video') },
     collectionFailures: bundle.failures,
     parseFailures,
@@ -142,6 +160,7 @@ function main(): void {
   writeFileSync(join(outDir, 'report.json'), JSON.stringify(report, null, 2));
   console.log(`Imported into ${outDir}:`, JSON.stringify(report.captured));
   console.log(
+    `not collected ${notCollected.length} of ${expected.length} listed URLs,`,
     `collection failures ${report.collectionFailures.length}, parse failures ${parseFailures.length},`,
     `empty bodies ${report.emptyBodies.length}, missing images ${report.missingImages.length}`
   );

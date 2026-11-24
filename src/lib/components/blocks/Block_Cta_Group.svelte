@@ -1,4 +1,5 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import type { CustomBlockComponentProps } from '@portabletext/svelte';
   import Cta_Group from '../Cta_Group.svelte';
   import type { CtaGroupBlock } from '$lib/content/types';

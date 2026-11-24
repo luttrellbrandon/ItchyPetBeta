@@ -62,6 +62,12 @@ export const siteSettings = defineType({
         defineField({ name: 'description', title: 'Default description', type: 'text', rows: 3, validation: (rule) => rule.max(160) })
       ]
     }),
+    defineField({
+      name: 'socialImage',
+      title: 'Default sharing image',
+      type: 'accessibleImage',
+      description: 'Shown when a page is shared on social media or in messages, unless the page has its own top photo.'
+    }),
     defineField({ name: 'footerNote', title: 'Footer message', type: 'text', rows: 2 }),
     defineField({
       name: 'clinicQuestion',

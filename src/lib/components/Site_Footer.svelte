@@ -1,4 +1,5 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import { clinic } from '$lib/content/site';
 </script>
 

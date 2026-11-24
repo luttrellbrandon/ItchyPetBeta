@@ -1,6 +1,8 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import type { MarkComponentProps } from '@portabletext/svelte';
   import type { Snippet } from 'svelte';
+  import { siteOrigin } from '$lib/content/site';
 
   // Public Properties:
   let {
@@ -14,9 +16,7 @@
   // Links open in the same tab, so no "opens in a new tab" notice is needed.
   // External links get rel="noopener" and an "external" class for print styles.
   let external = $derived(
-    !!href &&
-      /^https?:\/\//.test(href) &&
-      !href.startsWith('https://itchypetvet.com')
+    !!href && /^https?:\/\//.test(href) && !href.startsWith(siteOrigin)
   );
 </script>
 

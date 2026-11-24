@@ -3,7 +3,7 @@ import { validateContent, type ContentRules } from './validate';
 
 const rules: ContentRules = {
   location: { required: ['name', 'phone'] },
-  teamMember: { required: ['name'], references: ['location'] }
+  teamMember: { required: ['name'] }
 };
 
 describe('validateContent', () => {
@@ -51,6 +51,37 @@ describe('validateContent', () => {
     expect(report.warnings).toEqual([
       'location "loc-rockledge" needs clinic input: Wednesday/Thursday closing time: 4:30 or 3:30?'
     ]);
+  });
+
+  it('finds broken references nested inside arrays and objects', () => {
+    const report = validateContent(
+      [
+        {
+          _id: 'page-about',
+          _type: 'page',
+          relatedTeam: [{ _key: 'a', member: { _ref: 'dr-gone' } }]
+        }
+      ],
+      rules
+    );
+    expect(report.errors).toEqual([
+      'page "page-about" field "relatedTeam" points to missing document "dr-gone"'
+    ]);
+  });
+
+  it('ignores references to uploaded image and file assets', () => {
+    const report = validateContent(
+      [
+        {
+          _id: 'page-about',
+          _type: 'page',
+          heroImage: { asset: { _ref: 'image-abc123-1200x800-jpg' } },
+          handout: { asset: { _ref: 'file-def456-pdf' } }
+        }
+      ],
+      rules
+    );
+    expect(report.errors).toEqual([]);
   });
 
   it('accepts a reference to a document in the set', () => {

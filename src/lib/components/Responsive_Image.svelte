@@ -1,4 +1,5 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import { responsiveImage } from '$lib/content/image';
   import { imageProject } from '$lib/content/project';
   import type { ImageRef } from '$lib/content/types';
@@ -23,9 +24,7 @@
   }: Props = $props();
 
   // Reactive Variables:
-  let built = $derived(
-    responsiveImage(image, imageProject(), undefined, aspectRatio)
-  );
+  let built = $derived(responsiveImage(image, imageProject(), { aspectRatio }));
 </script>
 
 <!-------------------------------HTML---------------------------------------->

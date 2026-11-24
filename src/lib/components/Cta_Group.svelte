@@ -1,4 +1,5 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import type { CtaLink } from '$lib/content/types';
 
   // Public Properties:

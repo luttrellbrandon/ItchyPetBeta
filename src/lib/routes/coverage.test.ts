@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { checkCoverage } from './coverage';
 
 describe('checkCoverage', () => {
@@ -39,6 +40,35 @@ describe('checkCoverage', () => {
 
   it('finds no chains in the real legacy route table', () => {
     expect(checkCoverage([], new Set(), []).chains).toEqual([]);
+  });
+
+  it('finds no chains from any real legacy URL, archive records included', () => {
+    const archive = JSON.parse(
+      readFileSync('discovery/2026-11-23/archive-urls.json', 'utf8')
+    );
+    const inventory = readFileSync('discovery/2026-11-16/routes.csv', 'utf8')
+      .split(/\r?\n/)
+      .slice(1)
+      .filter(Boolean)
+      .map((line) => new URL(line.split(',')[0]).pathname);
+    const paths = [
+      ...inventory,
+      ...archive.news,
+      ...archive.hospitalFaq,
+      ...archive.veterinaryHealthCareFaq
+    ];
+    expect(checkCoverage(paths, new Set(), []).chains).toEqual([]);
+  });
+
+  it('reports a legacy URL whose destination would redirect again', () => {
+    const report = checkCoverage(['/old-links/'], new Set(), [], {
+      '/old-links/': '/links/',
+      '/links/': '/pet-health/links/'
+    });
+    expect(report.chains).toContainEqual({
+      source: '/old-links/',
+      destination: '/links/'
+    });
   });
 
   it('allows a destination that a pending ticket will build', () => {

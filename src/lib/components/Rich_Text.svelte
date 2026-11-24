@@ -1,4 +1,5 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import { PortableText } from '@portabletext/svelte';
   import Block_Callout from './blocks/Block_Callout.svelte';
   import Block_Cta_Group from './blocks/Block_Cta_Group.svelte';

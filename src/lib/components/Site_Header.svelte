@@ -1,4 +1,5 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import Menu from '@lucide/svelte/icons/menu';
   import Phone from '@lucide/svelte/icons/phone';
   import X from '@lucide/svelte/icons/x';

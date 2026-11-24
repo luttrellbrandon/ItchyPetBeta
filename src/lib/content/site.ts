@@ -1,11 +1,12 @@
+/** Production address of the site; canonical URLs and the internal-link check use it. */
+export const siteOrigin = 'https://itchypetvet.com';
+
 export const clinic = {
   name: 'Veterinary Dermatology Center',
   phone: '(407) 986-3376',
   phoneHref: 'tel:+14079863376',
   email: 'info@vetdermcenter.com',
   address: '475 Maitland Avenue, Altamonte Springs, FL 32701',
-  directionsHref:
-    'https://www.google.com/maps/search/?api=1&query=Veterinary+Dermatology+Center+475+Maitland+Avenue+Altamonte+Springs+FL',
   hours: [
     'Monday–Thursday: 8:00am–5:30pm',
     'Friday: 8:00am–4:30pm',
@@ -53,3 +54,8 @@ export const doctors = [
     href: 'https://itchypetvet.com/team/dr-katherine-doerr/'
   }
 ];
+
+/** Map directions to the main office, built from the address above so it never drifts. */
+export const directionsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `${clinic.name}, ${clinic.address}`
+)}`;

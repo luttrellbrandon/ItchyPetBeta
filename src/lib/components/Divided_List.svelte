@@ -1,14 +1,10 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
+  import type { ListItem } from '$lib/content/types';
+
   // Public Properties:
-  interface Item {
-    title: string;
-    href: string;
-    summary?: string;
-    /** Small line under the title, such as a date or category. */
-    meta?: string;
-  }
   interface Props {
-    items: Item[];
+    items: ListItem[];
     /** Heading level for item titles, so the outline stays in order under the page's h2s. */
     headingLevel?: 2 | 3;
   }

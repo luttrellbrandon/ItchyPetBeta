@@ -1,4 +1,5 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import Content_Page from '$lib/components/Content_Page.svelte';
 
   let { data } = $props();
