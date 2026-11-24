@@ -8,5 +8,6 @@ import type { ContentRules } from './validate.ts';
 export const contentRules: ContentRules = {
   siteSettings: {
     required: ['practiceName', 'phone', 'email', 'bookingUrl', 'pharmacyUrl']
-  }
+  },
+  page: { required: ['title', 'slug', 'body'] }
 };

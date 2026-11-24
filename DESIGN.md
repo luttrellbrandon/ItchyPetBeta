@@ -16,6 +16,9 @@ colors:
   selection: "#cdeceb"
   ember: "#f36c2b"
   white: "#ffffff"
+  notice: "#fff8e6"
+  notice-border: "#f5d181"
+  notice-ink: "#7a4d05"
   error: "#a82b3c"
   success: "#226749"
 typography:
@@ -31,11 +34,21 @@ typography:
     fontWeight: 400
     lineHeight: 1.2
     letterSpacing: "-0.035em"
+  section:
+    fontFamily: "Noto Serif, Georgia, serif"
+    fontSize: "1.85rem"
+    fontWeight: 400
+    lineHeight: 1.2
   title:
     fontFamily: "Noto Serif, Georgia, serif"
     fontSize: "1.55rem"
     fontWeight: 400
     lineHeight: 1.2
+  subtitle:
+    fontFamily: "Noto Serif, Georgia, serif"
+    fontSize: "1.25rem"
+    fontWeight: 400
+    lineHeight: 1.3
   body:
     fontFamily: "Open Sans, Arial, sans-serif"
     fontSize: "1rem"
@@ -129,6 +142,7 @@ Anti-references: veterinary template sites with cartoon paw prints, stock-photo 
 - **Slate** `#405466`: secondary text on white or mist.
 - **Mist** `#eefbfa` and **Mist Deep** `#e0f1ef`: alternate section backgrounds and the hero gradient.
 - **Rule** `#d8eae8`, **Rule Strong** `#bdd9d7`, **Outline** `#9fb8c1`: dividers, card borders and outline buttons.
+- **Notice** `#fff8e6`, **Notice Border** `#f5d181`, **Notice Ink** `#7a4d05`: the "important" callout only (a warm tint with a leading alert icon). Text inside stays Ink.
 - **Ember** `#f36c2b`: legacy accent from the old site. Decorative use only; it fails as text on white (3:1).
 
 ### Named Rules
@@ -145,7 +159,9 @@ Noto Serif (regular and italic, weight 400) is for headings; Open Sans (400/600/
 
 - **Display** (h1): `clamp(2.5rem, 4.4vw, 4.6rem)`, tracking −0.035em, balanced wrapping. One per page. A second line in italic Action Teal is the hero signature ("A lot more comfort.").
 - **Headline** (h2): `clamp(2rem, 3vw, 3rem)`, tracking −0.035em.
-- **Title** (h3): 1.55rem.
+- **Section** (h2 inside reading content and "Related"): 1.85rem. Page-level section h2s use Headline.
+- **Title** (h3, and list item titles): 1.55rem.
+- **Subtitle** (h3 inside reading content): 1.25rem.
 - **Body**: 1rem / 1.7, measure 65–75ch on reading pages.
 - **Lead**: 1.15rem / 1.8, max 32rem, in Slate.
 - **Label**: 0.94rem / 600, for buttons and navigation.

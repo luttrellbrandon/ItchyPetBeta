@@ -12,7 +12,7 @@ import { env } from '$env/dynamic/private';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { contentRules } from '$lib/content/rules';
-import type { SiteSettings } from '$lib/content/types';
+import type { Page, SiteSettings } from '$lib/content/types';
 import { validateContent, type ContentDocument } from '$lib/content/validate';
 
 // Private Properties:
@@ -29,9 +29,17 @@ async function fetchFromSanity(): Promise<ContentDocument[]> {
     useCdn: false,
     perspective: 'published'
   });
-  return client.fetch<ContentDocument[]>(
+  const documents = await client.fetch<ContentDocument[]>(
     '*[!(_id in path("drafts.**")) && !(_type match "sanity.*")]'
   );
+  // Sanity stores slugs as { current: "..." }; the site works with plain strings,
+  // the same shape as the local fallback content.
+  return documents.map((document) => {
+    const slug = document.slug as { current?: string } | string | undefined;
+    return typeof slug === 'object' && slug?.current
+      ? { ...document, slug: slug.current }
+      : document;
+  });
 }
 
 function readLocalContent(): ContentDocument[] {
@@ -70,4 +78,12 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   if (!settings)
     throw new Error('No siteSettings document found in the CMS content.');
   return settings as unknown as SiteSettings;
+}
+
+/** A `page` document by slug, or undefined when no published page has it. */
+export async function getPage(slug: string): Promise<Page | undefined> {
+  const page = (await loadContent()).find(
+    (document) => document._type === 'page' && document.slug === slug
+  );
+  return page as unknown as Page | undefined;
 }
