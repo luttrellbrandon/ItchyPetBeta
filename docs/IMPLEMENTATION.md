@@ -10,7 +10,7 @@ Wayfinder review: the user confirmed the existing plan and explicitly requested 
 - Production static build: passed; output is build/.
 - Prettier and git whitespace checks: passed.
 - Generated local asset/route links, three inactive workflow notice pages, static 404, and archived source image hashes: verified.
-- Visual/responsive and interactive keyboard checks remain outstanding. Browser-control tools became unavailable during this task; no substitute browser automation was used.
+- Visual/responsive and interactive keyboard checks: closed November 24, 2026 under T-001. Screenshots at 390 and 1280 px; no horizontal scroll at 320, 390, 768, 1024 or 1440 px; Playwright keyboard checks (menu Escape and focus return, back-to-top focus); axe shows no serious or critical issues on the homepage and `/style-guide/`. Fixes made: footer heading contrast, the contact strip inside the header landmark, and tap targets of at least 44 px.
 
 ## Dependency advisories
 

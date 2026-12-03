@@ -1,4 +1,5 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import '../app.css';
   import '@fontsource/open-sans/400.css';
   import '@fontsource/open-sans/600.css';

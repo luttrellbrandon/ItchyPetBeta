@@ -1,3 +1,6 @@
+/** Production address of the site; canonical URLs and the internal-link check use it. */
+export const siteOrigin = 'https://itchypetvet.com';
+
 export const clinic = {
   name: 'Veterinary Dermatology Center',
   phone: '(407) 986-3376',
@@ -51,3 +54,8 @@ export const doctors = [
     href: 'https://itchypetvet.com/team/dr-katherine-doerr/'
   }
 ];
+
+/** Map directions to the main office, built from the address above so it never drifts. */
+export const directionsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `${clinic.name}, ${clinic.address}`
+)}`;

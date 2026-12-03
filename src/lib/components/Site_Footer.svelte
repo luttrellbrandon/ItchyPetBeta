@@ -1,4 +1,5 @@
 <script lang="ts">
+  // --------------------------------JavaScript----------------------------------
   import { clinic } from '$lib/content/site';
 </script>
 
@@ -6,20 +7,20 @@
 <footer class="site-footer">
   <div class="shell footer-grid">
     <div>
-      <p class="footer-title">Veterinary Dermatology Center</p>
+      <p class="footer-heading">Veterinary Dermatology Center</p>
       <p>
         Specialty care. A familiar face.<br />Here for your pet’s skin and ear
         health.
       </p>
     </div>
     <div>
-      <p class="footer-title">Get in touch</p>
+      <p class="footer-heading">Get in touch</p>
       <a href={clinic.phoneHref}>{clinic.phone}</a><a
         href={`mailto:${clinic.email}`}>{clinic.email}</a
       >
     </div>
     <div>
-      <p class="footer-title">Stay connected</p>
+      <p class="footer-heading">Stay connected</p>
       <a href="https://www.facebook.com/itchypetvet">Find us on Facebook</a><a
         href="https://itchypet.covetruspharmacy.com/">Online pharmacy</a
       >

@@ -1,0 +1,25 @@
+[
+  {
+    "_id": "siteSettings",
+    "_type": "siteSettings",
+    "practiceName": "Veterinary Dermatology Center",
+    "logo": { "src": "/images/logo.png", "alt": "Veterinary Dermatology Center", "width": 525, "height": 200 },
+    "phone": "(407) 986-3376",
+    "email": "info@vetdermcenter.com",
+    "bookingUrl": "https://account.greatpetcare.com/?cvetId=C0198789&destination=portal",
+    "pharmacyUrl": "https://itchypet.covetruspharmacy.com/",
+    "socialLinks": [{ "label": "Facebook", "url": "https://www.facebook.com/itchypetvet" }],
+    "seo": {
+      "title": "Veterinary Dermatology Center | Skin & Ear Care in Central Florida",
+      "description": "Specialty skin, ear and allergy care for dogs and cats in Altamonte Springs and Rockledge, Florida."
+    },
+    "socialImage": {
+      "src": "/images/team.jpg",
+      "alt": "The Veterinary Dermatology Center team",
+      "width": 1703,
+      "height": 1092
+    },
+    "footerNote": "Specialty care. A familiar face. Here for your pet’s skin and ear health.",
+    "clinicQuestion": "Confirm the public email address (What to Expect shows info.vetdermcenter.com)."
+  }
+]

@@ -1,0 +1,94 @@
+[
+  {
+    "_id": "page-style-guide",
+    "_type": "page",
+    "title": "Page building blocks",
+    "slug": "style-guide",
+    "summary": "Every content block the editor can use, shown together so new pages can be checked against the design system.",
+    "seo": { "noIndex": true },
+    "body": [
+      {
+        "_type": "block",
+        "_key": "b1",
+        "style": "normal",
+        "markDefs": [{ "_key": "l1", "_type": "link", "href": "/new-patients/what-to-expect/" }],
+        "children": [
+          { "_type": "span", "_key": "s1", "text": "Skin and ear problems are among the most common reasons pets see a veterinarian. This paragraph shows body text with " },
+          { "_type": "span", "_key": "s2", "text": "bold emphasis", "marks": ["strong"] },
+          { "_type": "span", "_key": "s3", "text": " and " },
+          { "_type": "span", "_key": "s4", "text": "a link to what to expect at your visit", "marks": ["l1"] },
+          { "_type": "span", "_key": "s5", "text": "." }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "b2",
+        "style": "h2",
+        "markDefs": [],
+        "children": [{ "_type": "span", "_key": "s6", "text": "Before your first appointment" }]
+      },
+      {
+        "_type": "block",
+        "_key": "b3",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [{ "_type": "span", "_key": "s7", "text": "Ask your regular veterinarian to send your pet’s records." }]
+      },
+      {
+        "_type": "block",
+        "_key": "b4",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [{ "_type": "span", "_key": "s8", "text": "Bring a list of current medications and foods." }]
+      },
+      {
+        "_type": "callout",
+        "_key": "c1",
+        "tone": "important",
+        "title": "Medication changes",
+        "text": "Don’t stop or change a medication before your visit unless your veterinarian tells you to."
+      },
+      {
+        "_type": "imageBlock",
+        "_key": "i1",
+        "image": { "src": "/images/building.jpg", "alt": "The Veterinary Dermatology Center building on Maitland Avenue, with its stone sign and palm trees", "width": 1920, "height": 1440 },
+        "caption": "Our main office in Altamonte Springs."
+      },
+      {
+        "_type": "twoColumn",
+        "_key": "t1",
+        "heading": "Meet the team",
+        "text": "Our doctors and technicians focus only on skin, ear and allergy problems in dogs and cats.",
+        "image": { "src": "/images/team.jpg", "alt": "The Veterinary Dermatology Center team standing together outside", "width": 1703, "height": 1092 },
+        "imageSide": "right"
+      },
+      {
+        "_type": "videoEmbed",
+        "_key": "v1",
+        "title": "Allergy immunotherapy explained",
+        "url": "https://youtu.be/5O3-H7DUhGI"
+      },
+      {
+        "_type": "fileLink",
+        "_key": "f1",
+        "title": "Why Does My Pet Itch?",
+        "description": "A two-page handout on common causes of itching.",
+        "url": "https://itchypetvet.com/files/2018/06/Why-Does-My-Pet-Itch.pdf",
+        "fileInfo": "PDF, 101 KB"
+      },
+      {
+        "_type": "ctaGroup",
+        "_key": "g1",
+        "links": [
+          { "label": "Request a visit", "href": "/appointments/", "primary": true },
+          { "label": "Call (407) 986-3376", "href": "tel:+14079863376" }
+        ]
+      }
+    ],
+    "relatedLinks": [{ "label": "What to expect", "href": "/new-patients/what-to-expect/" }]
+  }
+]
